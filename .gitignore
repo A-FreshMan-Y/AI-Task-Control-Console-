@@ -29,6 +29,7 @@ src-tauri/gen/schemas
 *.AppImage
 *.deb
 *.rpm
+*.zip
 
 # Local app data / databases
 *.sqlite
