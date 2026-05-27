@@ -184,6 +184,15 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const timer = window.setInterval(() => {
+      refreshData().catch(() => undefined);
+      refreshDesktopStatus().catch(() => undefined);
+    }, 5_000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 30_000);
     return () => window.clearInterval(timer);
   }, []);
